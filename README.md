@@ -1,36 +1,52 @@
-# Vidya - cloud version (100% free setup)
+# 🎓 Vidya — Academic, Attendance & Syllabus Tracker
 
-Real Google + email login, and your data syncs between phone and laptop.
-Uses only Firebase's **free Spark plan** - no card needed.
+**Vidya** is a full-stack academic productivity web app built for college students to manage the **75% attendance rule**, track **syllabus backlogs**, and organize **assignments, practicals, and exam countdowns** across devices.
 
-> Phone-number SMS login is NOT included: Firebase charges per SMS and requires
-> a billing account for it. Google login + email/password are free and work everywhere.
+🔗 **Live App:** [vidya-academic-tracker.netlify.app](https://netlify.app)
 
-## Setup (about 15 minutes)
+---
 
-1. Go to https://console.firebase.google.com -> **Add project** (turn Google Analytics off). Stay on the free **Spark** plan.
-2. In the project, click the **</>** (Web) icon -> register an app (any name) -> copy the `firebaseConfig` values into **firebase-config.js**.
-3. **Build -> Authentication -> Get started -> Sign-in method**: enable **Google** and **Email/Password**. (Do not enable Phone.)
-4. **Build -> Firestore Database -> Create database** (production mode, pick a region near you, e.g. Mumbai `asia-south1`). Then open the **Rules** tab, paste the contents of **firestore.rules**, and click **Publish**.
-5. **Authentication -> Settings -> Authorized domains**: add the domain where you host the site (`localhost` and the `*.firebaseapp.com` / `*.web.app` domains are already allowed). Without this, Google login says "unauthorised domain".
+## ✨ Why I Built Vidya
+Most to-do apps only tell you what you've finished—they don't show the gap between **what a professor has taught in class** and **what you've actually studied yourself**. As a 1st-year B.Tech CSE student, I built Vidya to solve three everyday college headaches in one clean dashboard:
+1. **75% Attendance Anxiety:** Instantly calculates how many classes you can safely skip or need to attend.
+2. **Class vs. Self-Study Syllabus Gap:** Dual progress bars let you track *"Covered in class"* separately from *"Completed by me"* so exam backlogs are obvious at a glance.
+3. **Scattered Deadlines:** Keeps weekly timetables, practical files, assignments, and exam countdowns synced across phone and laptop.
 
-## Put it online (free)
+---
 
-**Option A - Firebase Hosting**
-```
-npm install -g firebase-tools
-firebase login
-firebase use --add        # choose your project
-firebase deploy --only hosting
-```
-Your site: `https://YOUR_PROJECT.web.app`
+## 🚀 Key Features
+* **📊 Dual-Progress Syllabus Tracker:** Unit-by-unit tracking with dual checkboxes (*Taught in class* vs. *Completed by me*) and bulk topic import.
+* **🎯 75% Attendance & Bunk Calculator:** Real-time subject-wise percentage tracking (`PPS`, `BEE`, `SMT-1`, etc.) with safe-bunk and recovery alerts.
+* **📅 Timetable, Assignments & Practicals:** Dedicated tabs with pending/done status tracking and exam countdown timers.
+* **🔥 Streaks & Progress Analytics:** Visual donut charts, subject-wise comparison graphs, and attendance streaks.
+* **📁 Data Export:** One-click export to **CSV** or a **printable HTML report**.
+* **☁️ Private Cloud Sync & Theme Toggle:** Google & Email authentication via Firebase Auth, per-user isolated Cloud Firestore storage, and snappy Dark/Light mode (`🌓`).
 
-**Option B - Netlify Drop (no commands):** drag this whole folder onto https://app.netlify.com/drop, then add the Netlify address to Authorized domains (step 5).
+---
 
-**Test on your computer first:** run `python3 -m http.server 8000` inside this folder and open http://localhost:8000 (double-clicking the file will not work).
+## 🛠️ Tech Stack
+* **Frontend:** HTML5, CSS3, Vanilla JavaScript
+* **Backend & Auth:** Firebase Authentication (Google + Email/Password), Cloud Firestore
+* **Security:** Custom Firestore Security Rules (`users/{uid}` isolation)
+* **Hosting:** Netlify
 
-## Good to know
-- Each student's data is one private document (`users/<uid>`); the rules stop everyone else from reading it.
-- On first login, the app offers to import data saved earlier in that browser.
-- Free limits (Firestore: 20K writes/day, 50K reads/day, 1 GiB) comfortably cover a few hundred students.
-- Changes are saved about a second after you tick or add something. The header shows "synced" / "not synced".
+---
+
+## ⚙️ Local & Firebase Setup (Run Your Own Copy)
+
+1. **Create a Firebase Project:** Go to [https://google.com](https://google.com) and create a project on the free **Spark plan**.
+2. **Add Web App:** Click `</>` (Web) → register your app → copy the `firebaseConfig` object into `firebase-config.js`.
+3. **Enable Authentication:** Go to **Build → Authentication → Sign-in method** and enable **Google** and **Email/Password**.
+4. **Set Up Firestore & Security Rules:** Go to **Build → Firestore Database** → create a database (e.g., `asia-south1`) → paste the contents of `firestore.rules` into the **Rules** tab and click **Publish**.
+5. **Authorize Domain:** Under **Authentication → Settings → Authorized domains**, add your deployed domain (e.g., `your-site.netlify.app`).
+6. **Run Locally:**
+   ```bash
+   python3 -m http.server 8000
+   ```
+   Open `http://localhost:8000` in your browser.
+
+---
+
+## 🔒 Privacy & Limits
+* Each student's data is stored in an isolated document (`users/{uid}`) protected by Firestore security rules—no user can read or modify another student's data.
+* Runs comfortably within Firebase's free Spark tier (20K writes/day, 50K reads/day, 1 GiB storage).
