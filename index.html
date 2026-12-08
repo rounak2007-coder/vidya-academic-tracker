@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidya – Attendance, Assignments & Practicals</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2233;--mu:#6b7385;--bd:#e3e7f0;--ac:#4f46e5;--g:#16a34a;--r:#dc2626;--o:#f59e0b;--b:#2563eb;--p:#9333ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#1a1f2d;--tx:#e8ebf4;--mu:#9aa3b8;--bd:#2b3246;--ac:#818cf8}}
+:root[data-theme="dark"]{--bg:#10131c;--card:#1a1f2d;--tx:#e8ebf4;--mu:#9aa3b8;--bd:#2b3246;--ac:#818cf8}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+input,select{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;width:100%}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.x{background:none;border:0;color:var(--mu);cursor:pointer;font-size:16px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .card{width:100%;max-width:400px;display:grid;gap:12px}
+h1{margin:0;font-size:24px}h2{margin:0 0 10px;font-size:17px}h3{margin:0;font-size:15px}
+.mu{color:var(--mu);font-size:13px}.hide{display:none!important}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.cc{flex:0 0 100px}
+.or{text-align:center;color:var(--mu);font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:none;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--mu);font-weight:600}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.big{font-size:30px;font-weight:700}
+.bar{height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.bl{display:flex;justify-content:space-between;font-size:13px}
+.pie{width:130px;height:130px;border-radius:50%;margin:6px auto;position:relative}
+.pie:after{content:"";position:absolute;inset:28px;background:var(--card);border-radius:50%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;color:var(--mu)}
+.lg b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.cols{display:flex;gap:18px;align-items:flex-end;height:170px;overflow-x:auto;padding-top:8px}
+.cg{display:flex;flex-direction:column;align-items:center;min-width:70px;height:100%;justify-content:flex-end}
+.cb{display:flex;gap:3px;align-items:flex-end;flex:1;width:100%}
+.cb i{flex:1;border-radius:4px 4px 0 0;min-height:2px}
+.cg span{font-size:11px;color:var(--mu);margin-top:4px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.item:last-child{border:0}.item>.t{flex:1;min-width:0}
+.item input[type=checkbox]{width:auto;accent-color:var(--ac)}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;color:#fff;white-space:nowrap}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
+textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px;color:var(--tx);font:13px monospace}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.kp button{padding:13px 0;border-radius:10px;border:1px solid var(--bd);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}.kp button.op{background:var(--card);color:var(--ac)}.kp button.eq{background:var(--ac);color:#fff;border-color:var(--ac)}.kp button.cl{color:var(--r)}
+.ov{overflow-x:auto}
+</style></head><body>
+
+<div id="login">
+ <div class="card">
+  <div><h1>🎓 Vidya</h1><div class="mu">Attendance, assignments & practicals for students</div></div>
+  <button class="btn o" onclick="gLogin()">🔵 Continue with Google</button>
+  <div class="or">— or use email —</div>
+  <input id="em" type="email" placeholder="Email" autocomplete="email">
+  <input id="pw" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+  <div class="row"><button class="btn" onclick="eLogin(0)">Log in</button><button class="btn o" onclick="eLogin(1)">Create account</button></div>
+  <button class="x" style="text-align:left;font-size:13px" onclick="resetPw()">Forgot password?</button>
+  <div id="lerr" class="mu" style="color:var(--r)"></div>
+  <div class="mu">Your data is private to your account and syncs across all your devices.</div>
+ </div>
+</div>
+
+<div id="app" class="hide">
+ <header><b>🎓 Vidya</b>
+  <nav id="nav"></nav>
+  <div class="row" style="flex:none"><span class="mu" id="who"></span><button class="btn o sm" onclick="theme()" title="Dark / light">🌓</button><button class="btn o sm" onclick="logout()">Logout</button></div>
+ </header>
+ <main id="main"></main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),pct=(a,b)=>b?Math.round(a/b*100):0;
+let S,user,tab='dash',mem={},W=null,JR=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+const COL={present:'#16a34a',absent:'#dc2626',holiday:'#f59e0b',cancelled:'#6b7385',leave:'#9333ea'};
+const LBL={present:'Attended',absent:'Missed',holiday:'Holiday',cancelled:'Class cancelled',leave:'Leave / other'};
+function ErrL(t){$('lerr').textContent=t}
+const EM=e=>({'auth/invalid-credential':'Wrong email or password.','auth/invalid-login-credentials':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/wrong-password':'Wrong email or password.','auth/email-already-in-use':'This email already has an account - log in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Enter a valid email.','auth/popup-closed-by-user':'Sign-in cancelled.','auth/unauthorized-domain':'This website address is not authorised in Firebase yet (README step 5).','auth/network-request-failed':'No internet connection.'}[e.code]||e.message||'Something went wrong.');
+const CLd=()=>{if(!window.CL){ErrL('Setup needed: add your Firebase keys in firebase-config.js (see README).');return null}return window.CL};
+async function gLogin(){ErrL('');const c=CLd();if(!c)return;try{await c.google()}catch(e){ErrL(EM(e))}}
+async function eLogin(mode){ErrL('');const c=CLd();if(!c)return;const e=$('em').value.trim(),p=$('pw').value;if(!e||!p){ErrL('Enter email and password.');return}try{await(mode?c.signup(e,p):c.login(e,p))}catch(x){ErrL(EM(x))}}
+async function resetPw(){ErrL('');const c=CLd();if(!c)return;const e=$('em').value.trim();if(!e){ErrL('Type your email above first.');return}try{await c.reset(e);ErrL('Password reset email sent - check your inbox.')}catch(x){ErrL(EM(x))}}
+function logout(){if(window.CL)window.CL.out()}
+let cloudReady=false,saveT;
+function setSync(t){window.SY=' · '+t;const w=$('who');if(w&&S)w.textContent=(S.uname||(user&&user.name)||'')+window.SY}
+function save(){store.set('st_d_'+user.id,JSON.stringify(S));if(!window.CL||!cloudReady)return;clearTimeout(saveT);setSync('saving…');saveT=setTimeout(()=>window.CL.put(JSON.stringify(S)).then(()=>setSync('✓ synced')).catch(()=>setSync('⚠ not synced')),700)}
+async function onUser(u){
+ if(!u){cloudReady=false;user=null;$('app').classList.add('hide');$('login').classList.remove('hide');return}
+ user={id:u.uid,name:u.displayName||u.email||'Student'};let d=null,ok=true,cloudDoc=false;
+ try{const raw=await window.CL.get();if(raw){d=JSON.parse(raw);cloudDoc=true}}catch(e){ok=false;ErrL('Could not reach the cloud: '+(e.code||e.message))}
+ if(!d){try{d=JSON.parse(store.get('st_d_'+user.id))}catch(e){}}
+ if(!d&&ok){let best=null;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('st_d_')){const x=JSON.parse(localStorage.getItem(k));if(x&&x.subs&&(!best||x.subs.length>best.subs.length))best=x}}}catch(e){}
+  if(best&&best.subs.length&&confirm('We found study data saved on this device ('+best.subs.length+' subjects). Import it into your account?'))d=best}
+ cloudReady=ok;S=d||{subs:[],att:[],asg:[],prc:[]};['subs','att','asg','prc'].forEach(k=>S[k]=S[k]||[]);
+ $('login').classList.add('hide');$('app').classList.remove('hide');if(!S.uname)W={step:'init'};
+ render();if(ok&&!cloudDoc)save()}
+try{const t=store.get('st_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+
+/* ---------- stats ---------- */
+const sn=id=>(S.subs.find(s=>s.id===id)||{name:'All subjects'}).name;
+function attS(sid){const r=S.att.filter(x=>sid==null||x.s===sid||x.s==='all'),c={present:0,absent:0,holiday:0,cancelled:0,leave:0};
+ r.forEach(x=>c[x.st]++);return{c,p:pct(c.present,c.present+c.absent),n:c.present+c.absent}}
+function topS(sid){let t=[];S.subs.forEach(s=>{if(sid==null||s.id===sid)t=t.concat(s.topics)});
+ return{n:t.length,cov:pct(t.filter(x=>x.cov).length,t.length),done:pct(t.filter(x=>x.done).length,t.length),c:t.filter(x=>x.cov).length,d:t.filter(x=>x.done).length}}
+function lisS(a,sid){const l=a.filter(x=>sid==null||x.s===sid);return{n:l.length,d:l.filter(x=>x.done).length,p:pct(l.filter(x=>x.done).length,l.length)}}
+
+/* ---------- widgets ---------- */
+function bar(l,v,c,sub){return`<div><div class="bl"><span>${l}</span><b>${v}%${sub?` <span class="mu">${sub}</span>`:''}</b></div><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div>`}
+function pie(parts,t){const tot=parts.reduce((a,p)=>a+p[1],0);let a=0,st=[];
+ parts.forEach(p=>{if(!p[1])return;const e=a+p[1]/tot*100;st.push(`${p[2]} ${a}% ${e}%`);a=e});
+ return`<div class="card"><h3>${t}</h3><div class="pie" style="background:${tot?`conic-gradient(${st.join(',')})`:'var(--bd)'}"></div><div class="lg">${parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} (${p[1]})</span>`).join('')}</div></div>`}
+
+/* ---------- views ---------- */
+const TABS=[['dash','📊 Dashboard'],['att','🗓 Attendance'],['ttb','🕒 Timetable'],['asg','📝 Assignments'],['prc','🔬 Practicals'],['syl','📖 Syllabus'],['calc','🧮 Calculator']];
+function render(){$('who').textContent=(S.uname||user.name)+(window.SY||'');if(W){$('nav').innerHTML='';$('main').innerHTML=wiz();return}$('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('');
+ $('main').innerHTML={dash,att,ttb:ttView,calc:calcView,asg:()=>lst('asg','Assignments'),prc:()=>lst('prc','Practicals'),syl}[tab]()}
+
+function dash(){
+ if(!S.subs.length)return`<div class="card"><h2>Welcome 👋</h2><p>Start by uploading your syllabus – subjects, topics, assignments and practicals get set up automatically.</p><button class="btn" onclick="W={step:'init'};render()">Set up my subjects</button></div>`;
+ const A=attS(),T=topS(),G=lisS(S.asg),P=lisS(S.prc);
+ const ov=`<div class="g4">
+ <div class="card"><div class="mu">Attendance</div><div class="big">${A.p}%</div>${bar('',A.p,'var(--b)',A.c.present+'/'+A.n+' classes')}</div>
+ <div class="card"><div class="mu">Syllabus covered in class</div><div class="big">${T.cov}%</div>${bar('',T.cov,'var(--o)',T.c+'/'+T.n+' topics')}${bar('I completed',T.done,'var(--g)',T.d+'/'+T.n)}</div>
+ <div class="card"><div class="mu">Assignments</div><div class="big">${G.p}%</div>${bar('',G.p,'var(--p)',G.d+'/'+G.n+' done')}</div>
+ <div class="card"><div class="mu">Practicals</div><div class="big">${P.p}%</div>${bar('',P.p,'var(--g)',P.d+'/'+P.n+' done')}</div></div>`;
+ const pies=`<div class="g3">${pie(Object.keys(LBL).map(k=>[LBL[k],A.c[k],COL[k]]),'Attendance breakdown')}
+ ${pie([['Done',G.d,'#16a34a'],['Pending',G.n-G.d,'#f59e0b']],'Assignments')}
+ ${pie([['Done',P.d,'#16a34a'],['Pending',P.n-P.d,'#f59e0b']],'Practicals')}</div>`;
+ const cols=S.subs.map(s=>{const a=attS(s.id),t=topS(s.id),g=lisS(S.asg,s.id),p=lisS(S.prc,s.id);
+  return`<div class="cg"><div class="cb">${[[a.p,'#2563eb','Attendance'],[t.done,'#16a34a','Topics completed'],[g.p,'#9333ea','Assignments'],[p.p,'#f59e0b','Practicals']].map(x=>`<i title="${x[2]} ${x[0]}%" style="height:${Math.max(x[0],1)}%;background:${x[1]}"></i>`).join('')}</div><span title="${esc(s.name)}">${esc(s.name)}</span></div>`}).join('');
+ const graph=`<div class="card"><h2>Subject-wise graph</h2><div class="lg" style="justify-content:flex-start;margin-bottom:6px"><span><b style="background:#2563eb"></b>Attendance</span><span><b style="background:#16a34a"></b>Topics completed</span><span><b style="background:#9333ea"></b>Assignments</span><span><b style="background:#f59e0b"></b>Practicals</span></div><div class="cols">${cols}</div></div>`;
+ const subs=`<div class="g3">${S.subs.map(s=>{const a=attS(s.id),t=topS(s.id),g=lisS(S.asg,s.id),p=lisS(S.prc,s.id);
+  return`<div class="card"><h3>${esc(s.name)}</h3><br>${bar('Attendance',a.p,'var(--b)',a.c.present+'/'+a.n)}${bar('Covered in class',t.cov,'var(--o)',t.c+'/'+t.n)}${bar('Completed by me',t.done,'var(--g)',t.d+'/'+t.n)}${bar('Assignments',g.p,'var(--p)',g.d+'/'+g.n)}${bar('Practicals',p.p,'var(--g)',p.d+'/'+p.n)}</div>`}).join('')}</div>`;
+ return `<div class="row"><h2 style="margin:0">Hi, ${esc(S.uname||user.name)} 👋</h2><button class="btn o sm" style="flex:none" onclick="W={step:'init'};render()">Edit username / set up subjects</button></div>`+reminders()+bunk()+exams()+streak()+ov+pies+graph+'<h2 style="margin:4px 0 0">Subject & sub-component progress</h2>'+subs+expCard()}
+
+function att(){const today=ld();
+ const rec=[...S.att].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,40);
+ return todayCard()+`<div class="card"><h2>Mark attendance</h2><div class="f">
+ <label class="mu">Date<input type="date" id="ad" value="${today}"></label>
+ <label class="mu">Subject<select id="as" onchange="topicList()">${S.subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}<option value="all">All subjects (whole day)</option></select></label>
+ <label class="mu">Status<select id="ast">${Object.keys(LBL).map(k=>`<option value="${k}">${LBL[k]}</option>`).join('')}</select></label>
+ <label class="mu">Topic covered in class<input id="at" list="tl" placeholder="Pick or type a topic"></label>
+ <datalist id="tl"></datalist><button class="btn" onclick="addAtt()">Save</button></div>
+ <p class="mu">Holiday, cancelled and leave days are not counted in your attendance %. Choosing "All subjects" + Holiday marks the whole day off. Topics you enter for attended classes are ticked as “covered” in your syllabus.</p></div>
+ <div class="card"><h2>Recent entries</h2>${rec.length?rec.map(r=>`<div class="item"><span class="tag" style="background:${COL[r.st]}">${LBL[r.st]}</span><div class="t"><b>${esc(sn(r.s))}</b> <span class="mu">${r.d}${r.tp?' · '+esc(r.tp):''}</span></div><button class="x" onclick="del('att','${r.id}')">✕</button></div>`).join(''):'<div class="mu">No entries yet.</div>'}</div>`}
+function topicList(){const s=S.subs.find(x=>x.id===$('as').value);$('tl').innerHTML=s?s.topics.map(t=>`<option value="${esc(t.n)}">`).join(''):''}
+function addAtt(){const s=$('as').value,st=$('ast').value,tp=$('at').value.trim();if(!$('ad').value)return;
+ S.att.push({id:uid(),d:$('ad').value,s,st,tp});
+ if(st==='present'&&tp){const sub=S.subs.find(x=>x.id===s);const t=sub&&sub.topics.find(x=>x.n.toLowerCase()===tp.toLowerCase());if(t)t.cov=true;else if(sub)sub.topics.push({n:tp,cov:true,done:false})}
+ save();render();topicList()}
+function lst(k,title){const arr=S[k];
+ return`<div class="card"><h2>Add ${title.toLowerCase().slice(0,-1)}</h2><div class="f">
+ <label class="mu">Subject<select id="ls">${S.subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+ <label class="mu">Title<input id="lt" placeholder="e.g. Chapter 3 problems"></label>
+ <label class="mu">Due date (optional)<input type="date" id="ld"></label>
+ <button class="btn" onclick="addL('${k}')">Add</button></div>${S.subs.length?'':'<p class="mu">Upload a syllabus first to create subjects.</p>'}</div>`+
+ S.subs.map(s=>{const l=arr.filter(x=>x.s===s.id),st=lisS(arr,s.id);
+  return`<div class="card"><h3>${esc(s.name)}</h3>${bar('Progress',st.p,'var(--ac)',st.d+'/'+st.n)}${l.map(x=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="tg('${k}','${x.id}')"><div class="t"><span style="${x.done?'text-decoration:line-through;color:var(--mu)':''}">${esc(x.n)}</span>${x.due?` <span class="mu">· due ${x.due}</span>`:''}${jinfo(k,x)}</div>${k==='prc'?`<button class="btn o sm" title="Practical journal" onclick="JR=JR==='${x.id}'?null:'${x.id}';render()">📓</button>`:''}<button class="x" onclick="del('${k}','${x.id}')">✕</button></div>${k==='prc'&&JR===x.id?jform(x):''}`).join('')||'<div class="mu">Nothing added.</div>'}</div>`}).join('')}
+function addL(k){const n=$('lt').value.trim(),s=$('ls').value;if(!n||!s)return;S[k].push({id:uid(),s,n,due:$('ld').value,done:false});save();render()}
+function tg(k,id){const x=S[k].find(a=>a.id===id);x.done=!x.done;save();render()}
+function del(k,id){S[k]=S[k].filter(a=>a.id!==id);save();render()}
+
+function syl(){return`<div class="card"><div class="row"><h2>Add a subject</h2><button class="btn o sm" style="flex:none" onclick="W={step:'init'};render()">Guided setup</button></div><div class="f"><label class="mu">Subject name<input id="ns" placeholder="e.g. PPS, SMT, EP"></label><label class="mu">Its syllabus file (optional)<input type="file" id="nsf" accept=".txt,.md,.csv,text/plain"></label><button class="btn" onclick="addSub()">Add subject</button></div><p class="mu">Each subject gets its own syllabus upload. You can also upload or paste into any subject below at any time. Lines in a subject file are topics; <b>Assignment:</b> and <b>Practical:</b> lines create those items.</p></div><div class="card"><h2>Bulk upload (all subjects in one file)</h2>
+ <p class="mu">Upload a .txt / .md / .csv file or paste text. Format: a line starting with <b>Subject:</b> (or #) starts a subject; other lines are topics; <b>Assignment:</b> and <b>Practical:</b> lines create those items. CSV: <i>Subject,Topic</i>. (PDF/photo parsing isn't available in this demo – paste the text.)</p>
+ <input type="file" id="sf" accept=".txt,.md,.csv,text/plain" onchange="readF(this)"><br><br>
+ <textarea id="st" placeholder="Subject: Physics&#10;Kinematics&#10;Optics&#10;Assignment: Numericals set 1&#10;Practical: Vernier calipers&#10;Subject: Maths&#10;Calculus&#10;Matrices"></textarea><br><br>
+ <div class="row"><button class="btn" onclick="imp()">Add to my tracker</button><button class="btn o" onclick="if(S.subs.length&&confirm('Delete ALL data?')){S={subs:[],att:[],asg:[],prc:[]};save();render()}">Reset all</button></div></div>`+
+ S.subs.map(s=>{const t=topS(s.id);return`<div class="card"><div class="row"><h3>${esc(s.name)}</h3><button class="x" style="flex:none" onclick="delS('${s.id}')">Delete subject</button></div>${bar('Covered in class',t.cov,'var(--o)',t.c+'/'+t.n)}${bar('Completed by me',t.done,'var(--g)',t.d+'/'+t.n)}
+ <div class="mu" style="text-align:right">Covered · Completed</div>
+ ${s.topics.map((x,i)=>`<div class="item"><div class="t">${esc(x.n)}</div><input type="checkbox" title="Covered in class" ${x.cov?'checked':''} onchange="tt('${s.id}',${i},'cov')"><input type="checkbox" title="Completed by me" ${x.done?'checked':''} onchange="tt('${s.id}',${i},'done')"></div>`).join('')}
+ <div class="mu" style="margin-top:8px">Upload syllabus for ${esc(s.name)}: <input type="file" accept=".txt,.md,.csv,text/plain" onchange="subF('${s.id}',this)"></div><details style="margin-top:6px"><summary class="mu" style="cursor:pointer">Or paste text for ${esc(s.name)}</summary><textarea id="pt${s.id}" placeholder="Topic 1&#10;Topic 2&#10;Assignment: ...&#10;Practical: ..."></textarea><button class="btn sm" onclick="subP('${s.id}')">Add to ${esc(s.name)}</button></details><div class="row" style="margin-top:8px"><input id="nt${s.id}" placeholder="Add a topic"><button class="btn sm" style="flex:none" onclick="addT('${s.id}')">Add</button></div></div>`}).join('')}
+function readF(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let t=String(r.result);
+ if(/\.csv$/i.test(f.name))t=t.split(/\r?\n/).map(l=>{const i=l.indexOf(',');if(i<0)return l;const a=l.slice(0,i).trim().replace(/^"|"$/g,''),b=l.slice(i+1).trim().replace(/^"|"$/g,'');return /^subject$/i.test(a)?'':'§'+a+'§'+b}).join('\n');
+ $('st').value=t};r.readAsText(f)}
+function imp(){const lines=$('st').value.split(/\r?\n/);let cur=null,n=0;
+ const get=name=>{let s=S.subs.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!s){s={id:uid(),name,topics:[]};S.subs.push(s)}return s};
+ lines.forEach(raw=>{let l=raw.trim();if(!l)return;
+  if(l[0]==='§'){const p=l.split('§');cur=get(p[1]);if(p[2]){cur.topics.push({n:p[2],cov:false,done:false});n++}return}
+  let m;if((m=l.match(/^(?:subject|course|#+)\s*[:\-]?\s*(.+)$/i))){cur=get(m[1].trim());return}
+  l=l.replace(/^[-*•\d.)\s]+/,'');if(!l)return;if(!cur)cur=get('General');
+  if((m=l.match(/^(?:assignment|asg)\s*[:\-]\s*(.+)$/i))){S.asg.push({id:uid(),s:cur.id,n:m[1],due:'',done:false});n++}
+  else if((m=l.match(/^(?:practical|lab)\s*[:\-]\s*(.+)$/i))){S.prc.push({id:uid(),s:cur.id,n:m[1],due:'',done:false});n++}
+  else{if(!cur.topics.some(t=>t.n===l))cur.topics.push({n:l,cov:false,done:false});n++}});
+ if(!n){alert('Nothing found – check the format.');return}save();tab='dash';render()}
+function addLines(s,text){let n=0;text.split(/\r?\n/).forEach(raw=>{let l=raw.trim().replace(/^"|"$/g,'');if(!l||/^(?:subject|course|#+)\s*[:\-]/i.test(l))return;l=l.replace(/^[-*•\d.)\s]+/,'');if(!l)return;let m;
+ if((m=l.match(/^(?:assignment|asg)\s*[:\-]\s*(.+)$/i))){S.asg.push({id:uid(),s:s.id,n:m[1],due:'',done:false});n++}
+ else if((m=l.match(/^(?:practical|lab)\s*[:\-]\s*(.+)$/i))){S.prc.push({id:uid(),s:s.id,n:m[1],due:'',done:false});n++}
+ else if(!s.topics.some(t=>t.n===l)){s.topics.push({n:l,cov:false,done:false});n++}});return n}
+function addSub(){const name=$('ns').value.trim();if(!name)return;let s=S.subs.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!s){s={id:uid(),name,topics:[]};S.subs.push(s)}
+ const f=$('nsf').files[0];if(!f){save();render();return}const r=new FileReader();r.onload=()=>{addLines(s,String(r.result));save();render()};r.readAsText(f)}
+function subF(id,el){const f=el.files[0];if(!f)return;const s=S.subs.find(x=>x.id===id),r=new FileReader();r.onload=()=>{if(!addLines(s,String(r.result)))alert('Nothing found in that file.');save();render()};r.readAsText(f)}
+function subP(id){const s=S.subs.find(x=>x.id===id);if(addLines(s,$('pt'+id).value)){save();render()}}
+function wiz(){const bx='class="card" style="max-width:520px;margin:20px auto;display:grid;gap:12px"';
+ if(W.step==='init'){const has=S.subs.length;
+  return`<div ${bx}><h2>Let's set up your tracker</h2>
+<label class="mu">Your username (shown on your dashboard)<input id="wu" maxlength="30" value="${esc(S.uname||'')}" placeholder="e.g. Aarav"></label>
+<label class="mu">How many subjects do you have?<input id="wn" type="number" min="1" max="20" value="${has||''}" placeholder="e.g. 6"></label>
+<div class="mu">Next, you'll name each subject and upload its syllabus one by one.</div>
+<div class="row"><button class="btn" onclick="wInit()">Next</button>${S.uname?`<button class="btn o" onclick="W=null;render()">Cancel</button>`:''}</div><div id="we" class="mu" style="color:var(--r)"></div></div>`}
+ const i=W.i,ex=S.subs[i-1];
+ return`<div ${bx}><div class="mu">Subject ${i} of ${W.n}</div><div class="bar"><i style="width:${Math.round((i-1)/W.n*100)}%;background:var(--ac)"></i></div><h2>Subject ${i}</h2>
+<label class="mu">Subject name<input id="wsn" value="${esc(ex?ex.name:'')}" placeholder="e.g. PPS, SMT, EP"></label>
+<label class="mu">Upload its syllabus (.txt / .md / .csv)<input type="file" id="wsf" accept=".txt,.md,.csv,text/plain"></label>
+<details><summary class="mu" style="cursor:pointer">Or paste syllabus text</summary><textarea id="wsp" placeholder="Topic 1&#10;Topic 2&#10;Assignment: ...&#10;Practical: ..."></textarea></details>
+<div class="mu">Lines starting with Assignment: or Practical: create those items. You can skip the syllabus and add it later.</div>
+<div class="row"><button class="btn" onclick="wNext()">${i>=W.n?'Finish':'Save & next subject'}</button></div><div id="we" class="mu" style="color:var(--r)"></div></div>`}
+function wInit(){const u=$('wu').value.trim(),n=parseInt($('wn').value);if(!u){$('we').textContent='Please enter a username.';return}if(!(n>=1&&n<=20)){$('we').textContent='Enter a number of subjects between 1 and 20.';return}S.uname=u;save();W={step:'sub',n,i:1};render()}
+function wNext(){const name=$('wsn').value.trim();if(!name){$('we').textContent='Please enter the subject name.';return}
+ let s=S.subs.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!s){s={id:uid(),name,topics:[]};S.subs.push(s)}
+ const adv=()=>{save();if(W.i>=W.n){W=null;tab='dash'}else W.i++;render()};
+ const p=$('wsp').value;if(p)addLines(s,p);
+ const f=$('wsf').files[0];if(!f){adv();return}const r=new FileReader();r.onload=()=>{addLines(s,String(r.result));adv()};r.readAsText(f)}
+function theme(){const c=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('st_theme',n)}
+function jinfo(k,x){if(k!=='prc'||!x.j)return'';const j=x.j;return` <span class="mu">${j.date?'· done '+j.date:''}${j.marks?' · marks '+esc(j.marks):''}${j.sub?' · record submitted ✓':''}${j.note?' · '+esc(j.note):''}</span>`}
+function jform(x){const j=x.j||{};return`<div class="f" style="padding:8px 0 10px;border-bottom:1px solid var(--bd)"><label class="mu">Date done<input type="date" id="jd" value="${j.date||''}"></label><label class="mu">Marks<input id="jm" value="${esc(j.marks||'')}" placeholder="e.g. 8/10"></label><label class="mu">Note<input id="jn" value="${esc(j.note||'')}" placeholder="aim / result / viva"></label><label class="mu"><input type="checkbox" id="js" style="width:auto" ${j.sub?'checked':''}> Record submitted</label><button class="btn sm" onclick="saveJ('${x.id}')">Save</button></div>`}
+function saveJ(id){const x=S.prc.find(a=>a.id===id);x.j={date:$('jd').value,marks:$('jm').value.trim(),note:$('jn').value.trim(),sub:$('js').checked};if(x.j.date)x.done=true;JR=null;save();render()}
+function exams(){const ex=(S.exams||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),today=new Date().toISOString().slice(0,10);
+ return`<div class="card"><h2>📅 Exam countdown</h2><div class="f"><label class="mu">Subject<select id="exs">${S.subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label><label class="mu">Exam date<input type="date" id="exd"></label><button class="btn" onclick="addEx()">Add exam</button></div>`+
+ (ex.length?ex.map(e=>{const d=Math.round((Date.parse(e.d)-Date.parse(today))/864e5),t=topS(e.s),c=d<=7?'var(--r)':d<=21?'var(--o)':'var(--g)';
+  return`<div class="item"><div class="t"><b>${esc(sn(e.s))}</b> <span class="mu">${e.d} · ${t.n-t.d} of ${t.n} topics still to complete (${100-t.done}%)</span></div><span class="tag" style="background:${c}">${d<0?'Exam over':d===0?'Today!':d+' day'+(d>1?'s':'')+' left'}</span><button class="x" onclick="delEx('${e.id}')">✕</button></div>`}).join(''):'<p class="mu">No exams added yet.</p>')+'</div>'}
+function addEx(){const s=$('exs').value,d=$('exd').value;if(!s||!d)return;(S.exams=S.exams||[]).push({id:uid(),s,d});save();render()}
+function delEx(id){S.exams=S.exams.filter(e=>e.id!==id);save();render()}
+function cls(){const r=S.att.filter(x=>x.st==='present'||x.st==='absent').map((x,i)=>({st:x.st,d:x.d,i})).sort((a,b)=>a.d.localeCompare(b.d)||a.i-b.i);let cur=0,best=0;r.forEach(x=>{if(x.st==='present'){cur++;best=Math.max(best,cur)}else cur=0});return{cur,best}}
+function streak(){const k=cls(),A=attS(),T=topS(),G=lisS(S.asg),P=lisS(S.prc);
+ const B=[['🌱','Getting started','Log your first class',S.att.length>0],['🔥','5 in a row','5 classes attended in a row',k.best>=5],['⚡','10 in a row','10 classes in a row',k.best>=10],['🏆','25 in a row','25 classes in a row',k.best>=25],['🎯','75% club','Attendance 75%+ (5+ classes)',A.n>=5&&A.p>=75],['📝','Assignment ace','All assignments done',G.n>0&&G.d===G.n],['🔬','Lab master','All practicals done',P.n>0&&P.d===P.n],['📚','Syllabus star','50%+ topics completed',T.n>0&&T.done>=50]];
+ return`<div class="card"><h2>🔥 Streaks & badges</h2><div class="g4" style="margin-bottom:10px"><div><div class="mu">Current attendance streak</div><div class="big">${k.cur} <span class="mu">classes</span></div></div><div><div class="mu">Best streak</div><div class="big">${k.best}</div></div></div><div class="lg" style="justify-content:flex-start;gap:8px">${B.map(b=>`<span class="tag" title="${b[2]}" style="background:${b[3]?'var(--ac)':'var(--bd)'};color:${b[3]?'#fff':'var(--mu)'};opacity:${b[3]?1:.7};padding:5px 10px;font-size:12px">${b[0]} ${b[1]}${b[3]?'':' 🔒'}</span>`).join('')}</div></div>`}
+function expCard(){return`<div class="card"><h2>⬇ Export</h2><div class="row"><button class="btn o" onclick="expCsv()">Attendance + progress (CSV)</button><button class="btn o" onclick="expRep()">Printable report (HTML)</button></div><div id="exm" class="mu" style="margin-top:6px"></div></div>`}
+async function dl(n,t){const m=$('exm');try{const d=window.claude&&await claude.use('downloads');if(!d){m.textContent='Downloads are not available in this view.';return}await d.save({filename:n,data:t});m.textContent='Saved ✓'}catch(e){m.textContent=e&&e.code==='declined'?'Cancelled.':'Could not save the file.'}}
+function summ(){return S.subs.map(s=>{const a=attS(s.id),t=topS(s.id),g=lisS(S.asg,s.id),p=lisS(S.prc,s.id);return[s.name,a.p,t.cov,t.done,g.p,p.p]})}
+function expCsv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',L=[];L.push(['Subject','Attendance %','Topics covered %','Topics completed %','Assignments %','Practicals %'].map(q).join(','));summ().forEach(r=>L.push(r.map(q).join(',')));L.push('');L.push(['Date','Subject','Status','Topic'].map(q).join(','));[...S.att].sort((a,b)=>a.d.localeCompare(b.d)).forEach(r=>L.push([r.d,sn(r.s),LBL[r.st],r.tp].map(q).join(',')));dl('vidya-report.csv',L.join('\n'))}
+function expRep(){const r=summ().map(x=>`<tr><td>${esc(x[0])}</td>${x.slice(1).map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');dl('vidya-report.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vidya report</title><style>body{font-family:system-ui,sans-serif;margin:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#eef}</style></head><body><h1>Vidya report – ${esc(S.uname||'')}</h1><p>Generated ${new Date().toISOString().slice(0,10)}. Print this page to save it as PDF.</p><table><tr><th>Subject</th><th>Attendance</th><th>Topics covered</th><th>Topics completed</th><th>Assignments</th><th>Practicals</th></tr>${r}</table></body></html>`)}
+const ld=()=>{const z=new Date();return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')};
+const DN=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
+const slots=d=>((S.tt||{})[d]||[]).slice().sort((a,b)=>(a.t||'').localeCompare(b.t||''));
+function reminders(){const t=ld(),it=[];[['asg','📝'],['prc','🔬']].forEach(([k,ic])=>S[k].forEach(x=>{if(x.done||!x.due)return;const d=Math.round((Date.parse(x.due)-Date.parse(t))/864e5);if(d<=7)it.push({d,ic,n:x.n,s:x.s})}));it.sort((a,b)=>a.d-b.d);
+ const un=slots(new Date().getDay()).filter(z=>!S.att.some(r=>r.sl===z.id&&r.d===t)).length;if(!it.length&&!un)return'';
+ return`<div class="card"><h2>⏰ Reminders</h2>${un?`<div class="item"><div class="t">🗓 ${un} class${un>1?'es':''} today not marked yet</div><button class="btn sm" onclick="tab='att';render()">Mark now</button></div>`:''}${it.map(x=>`<div class="item"><div class="t">${x.ic} <b>${esc(x.n)}</b> <span class="mu">· ${esc(sn(x.s))}</span></div><span class="tag" style="background:${x.d<0?'var(--r)':x.d<=1?'var(--o)':'var(--b)'}">${x.d<0?'Overdue by '+(-x.d)+'d':x.d===0?'Due today':x.d===1?'Due tomorrow':'Due in '+x.d+'d'}</span></div>`).join('')}</div>`}
+function setT(v){S.target=Math.min(100,Math.max(1,parseInt(v)||75));save();render()}
+function bunk(){const T=S.target||75;
+ return`<div class="card"><div class="row"><h2 style="margin:0">🎯 Attendance target & bunk calculator</h2><label class="mu" style="flex:none">Target %<input type="number" min="1" max="100" value="${T}" style="width:80px" onchange="setT(this.value)"></label></div><div class="mu" style="margin:6px 0">Holiday, cancelled & leave days are not counted.</div>`+S.subs.map(s=>{const a=attS(s.id),P=a.c.present,n=a.n;let m,c;
+  if(!n){m='No classes marked yet';c='var(--mu)'}
+  else if(P*100>=T*n){const x=Math.floor(P*100/T-n+1e-9);m=x>0?`✅ ${a.p}% – you can safely skip ${x} more class${x>1?'es':''}`:`✅ ${a.p}% – on the edge, don’t skip the next one`;c='var(--g)'}
+  else if(T>=100){m='A 100% target cannot be recovered';c='var(--r)'}
+  else{const y=Math.ceil((T*n-100*P)/(100-T)-1e-9);m=`⚠ ${a.p}% – attend the next ${y} class${y>1?'es':''} in a row to reach ${T}%`;c='var(--r)'}
+  return`<div class="item"><div class="t"><b>${esc(s.name)}</b> <span class="mu">${P}/${n} classes</span><div style="color:${c};font-size:13px">${m}</div></div></div>`}).join('')+'</div>'}
+function ttView(){return`<div class="card"><h2>Weekly timetable</h2><div class="f"><label class="mu">Day<select id="tdy">${DN.map(d=>`<option value="${d[0]}" ${d[0]===new Date().getDay()?'selected':''}>${d[1]}</option>`).join('')}</select></label><label class="mu">Subject<select id="tsb">${S.subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label><label class="mu">Time (optional)<input type="time" id="ttm"></label><button class="btn" onclick="addSlot()">Add class</button></div>${S.subs.length?'<p class="mu">Set it once – your classes then appear on the Attendance tab each day for one-tap marking.</p>':'<p class="mu">Add subjects first (Syllabus tab).</p>'}</div>`+DN.map(d=>`<div class="card"><h3>${d[1]}</h3>${slots(d[0]).map(z=>`<div class="item"><div class="t">${z.t?`<span class="mu">${z.t}</span> · `:''}<b>${esc(sn(z.s))}</b></div><button class="x" onclick="delSlot(${d[0]},'${z.id}')">✕</button></div>`).join('')||'<div class="mu">No classes</div>'}</div>`).join('')}
+function addSlot(){const d=$('tdy').value,s=$('tsb').value;if(!s)return;S.tt=S.tt||{};(S.tt[d]=S.tt[d]||[]).push({id:uid(),s,t:$('ttm').value});save();render()}
+function delSlot(d,id){S.tt[d]=S.tt[d].filter(z=>z.id!==id);save();render()}
+function todayCard(){const t=ld(),sl=slots(new Date().getDay());
+ return`<div class="card"><h2>📍 Today’s classes <span class="mu">${t}</span></h2>`+(sl.length?sl.map(c=>{const r=S.att.find(x=>x.sl===c.id&&x.d===t);return`<div class="item" style="flex-wrap:wrap"><div class="t">${c.t?`<span class="mu">${c.t}</span> · `:''}<b>${esc(sn(c.s))}</b> ${r?`<span class="tag" style="background:${COL[r.st]}">${LBL[r.st]}</span>`:''}</div>${[['present','✔ Present'],['absent','✖ Absent'],['cancelled','Cancelled'],['holiday','Holiday']].map(b=>`<button class="btn o sm" onclick="mark('${c.id}','${c.s}','${b[0]}')">${b[1]}</button>`).join('')}</div>`}).join(''):'<p class="mu">No classes scheduled today. Set up your weekly timetable in the Timetable tab.</p>')+`<div style="margin-top:8px"><button class="btn o sm" onclick="markDay()">Mark whole day as holiday</button></div></div>`}
+function mark(sl,s,st){const t=ld();S.att=S.att.filter(x=>!(x.sl===sl&&x.d===t));S.att.push({id:uid(),d:t,s,st,tp:'',sl});save();render()}
+function markDay(){const t=ld();S.att=S.att.filter(x=>!(x.s==='all'&&x.d===t&&x.st==='holiday'));S.att.push({id:uid(),d:t,s:'all',st:'holiday',tp:'Whole day off'});save();render()}
+let C={deg:true,hist:[],ans:0};
+const KEYS=[['sin','sin('],['cos','cos('],['tan','tan('],['ln','ln('],['log','log('],['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['√','sqrt('],['xʸ','^'],['(','('],[')',')'],['n!','!'],['%','%'],['π','pi'],['x²','^2'],['x⁻¹','^(-1)'],['|x|','abs('],['eˣ','exp('],['∛','cbrt('],['7','7'],['8','8'],['9','9'],['÷','/'],['AC','AC'],['4','4'],['5','5'],['6','6'],['×','*'],['⌫','BS'],['1','1'],['2','2'],['3','3'],['−','-'],['Ans','ans'],['0','0'],['.','.'],['e','e'],['+','+'],['=','=']];
+function cEval(src){let s=src.toLowerCase().replace(/\s+/g,''),i=0;const D=x=>C.deg?x*Math.PI/180:x,R=x=>C.deg?x*180/Math.PI:x;
+ const fact=n=>{if(n<0||n!==Math.floor(n)||n>170)throw 0;let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+ const F={sin:x=>Math.sin(D(x)),cos:x=>Math.cos(D(x)),tan:x=>Math.tan(D(x)),asin:x=>R(Math.asin(x)),acos:x=>R(Math.acos(x)),atan:x=>R(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,ln:Math.log,log:Math.log10,log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,fact,floor:Math.floor,ceil:Math.ceil,round:Math.round};
+ function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++],r=term();v=o==='+'?v+r:v-r}return v}
+ function term(){let v=un();while(true){const c=s[i];if(c==='*'||c==='/'){i++;const r=un();v=c==='*'?v*r:v/r}else if(c&&/[a-z(]/.test(c))v*=pow();else break}return v}
+ function un(){if(s[i]==='-'){i++;return -un()}if(s[i]==='+'){i++;return un()}return pow()}
+ function pow(){const b=post();if(s[i]==='^'){i++;return Math.pow(b,un())}return b}
+ function post(){let v=atom();while(s[i]==='!'||s[i]==='%'){v=s[i++]==='!'?fact(v):v/100}return v}
+ function atom(){if(s[i]==='('){i++;const v=expr();if(s[i]===')')i++;return v}
+  let m=s.slice(i).match(/^([0-9]+[.]?[0-9]*|[.][0-9]+)(?:e[+-]?[0-9]+)?/);if(m){i+=m[0].length;return parseFloat(m[0])}
+  m=s.slice(i).match(/^[a-z]+/);if(m){const n=m[0];i+=n.length;if(n==='pi')return Math.PI;if(n==='e')return Math.E;if(n==='ans')return C.ans;const f=F[n];if(!f)throw 0;return f(s[i]==='('?atom():pow())}
+  throw 0}
+ const v=expr();if(i<s.length||!isFinite(v))throw 0;return Math.abs(v)<1e-12?0:parseFloat(v.toPrecision(12))}
+function calcView(){return`<div class="card" style="max-width:460px;margin:0 auto;width:100%"><h2>🧮 Scientific calculator</h2><div class="row" style="margin-bottom:8px"><button class="btn o sm" id="cdeg" style="flex:none" onclick="cDeg()">${C.deg?'DEG':'RAD'}</button><span class="mu">Tap keys or type. Enter = evaluate.</span></div><input id="cx" autocomplete="off" spellcheck="false" style="font-size:20px;text-align:right" oninput="cUpd()" onkeydown="if(event.key==='Enter')cEq()"><div id="cr" class="big" style="text-align:right;min-height:44px;color:var(--ac)"></div><div class="kp">${KEYS.map((k,i)=>`<button class="${k[1]==='='?'eq':k[1]==='AC'||k[1]==='BS'?'cl':/[0-9.]/.test(k[0])&&k[0].length===1||'+-*/e'.includes(k[1])&&k[1].length===1?'':'op'}" onclick="ck(${i})">${k[0]}</button>`).join('')}</div><h3 style="margin-top:14px">History</h3><div id="ch">${cHist()}</div></div>`}
+function cHist(){return C.hist.slice(0,8).map((h,i)=>`<div class="item" style="cursor:pointer" onclick="cUse(${i})"><div class="t mu">${esc(h[0])}</div><b>= ${esc(h[1])}</b></div>`).join('')||'<div class="mu">No calculations yet.</div>'}
+function cUse(i){const el=$('cx');el.value=C.hist[i][1];cUpd()}
+function cDeg(){C.deg=!C.deg;$('cdeg').textContent=C.deg?'DEG':'RAD';cUpd()}
+function cUpd(){const v=$('cx').value;let r='';if(v.trim())try{r='= '+cEval(v)}catch(e){}$('cr').textContent=r}
+function cEq(){const el=$('cx'),v=el.value;if(!v.trim())return;try{const r=cEval(v);C.ans=r;C.hist.unshift([v,String(r)]);el.value=String(r);$('cr').textContent='';$('ch').innerHTML=cHist()}catch(e){$('cr').textContent='Error'}}
+function ck(i){const k=KEYS[i][1],el=$('cx');if(k==='=')return cEq();if(k==='AC'){el.value='';return cUpd()}
+ let a=el.selectionStart,b=el.selectionEnd;if(k==='BS'){if(a===b&&a>0)a--;el.value=el.value.slice(0,a)+el.value.slice(b);el.setSelectionRange(a,a)}else{el.value=el.value.slice(0,a)+k+el.value.slice(b);el.setSelectionRange(a+k.length,a+k.length)}cUpd()}
+function tt(s,i,k){const t=S.subs.find(x=>x.id===s).topics[i];t[k]=!t[k];if(k==='done'&&t.done)t.cov=true;save();render()}
+function addT(s){const v=$('nt'+s).value.trim();if(!v)return;S.subs.find(x=>x.id===s).topics.push({n:v,cov:false,done:false});save();render()}
+function delS(id){if(!confirm('Delete this subject and its items?'))return;S.subs=S.subs.filter(x=>x.id!==id);['att','asg','prc'].forEach(k=>S[k]=S[k].filter(x=>x.s!==id));save();render()}
+</script><script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+if(!firebaseConfig.apiKey||String(firebaseConfig.apiKey).startsWith("PASTE")){
+  document.getElementById("lerr").textContent="Setup needed: add your Firebase keys in firebase-config.js (see README).";
+}else{
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+  const ref=()=>doc(db,"users",auth.currentUser.uid);
+  window.CL={
+    google:async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")await signInWithRedirect(auth,p);else throw e}},
+    signup:(e,p)=>createUserWithEmailAndPassword(auth,e,p),
+    login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+    reset:e=>sendPasswordResetEmail(auth,e),
+    out:()=>signOut(auth),
+    get:async()=>{const s=await getDoc(ref());return s.exists()?s.data().data:null},
+    put:async t=>{await setDoc(ref(),{data:t,updated:serverTimestamp()})}
+  };
+  onAuthStateChanged(auth,u=>window.onUser(u));
+}
+</script>
+</body></html>
